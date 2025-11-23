@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 40px;
+}
+
+.player-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px; /* Largura máxima para manter o layout organizado */
+    text-align: center;
+}
+
+/* --- Player de Vídeo Responsivo (Novo) --- */
+
+/* Container que irá segurar o elemento <video> ou <iframe> */
+.media-display-wrapper {
+    /* Mantém a proporção de 16:9, padrão de vídeo. */
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 9/16 = 0.5625 = 56.25% (para 16:9) */
+    border-radius: 8px;
+    background-color: #000;
+    overflow: hidden; 
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para o elemento de vídeo local e para o iframe do YouTube */
+.media-display-wrapper video,
+.media-display-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* -------------------------------- */
+
+h1 {
+    color: #007bff;
+    margin-bottom: 25px;
+}
+
+/* --- Player Controls Section --- */
+.music-player-controls {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.title-display {
+    color: #333;
+    font-size: 1.2em;
+    min-height: 1.2em; 
+    margin-bottom: 15px;
+}
+
+/* Time and Seek Bar */
+.time-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#seek-bar {
+    flex-grow: 1;
+    height: 8px;
+    cursor: pointer;
+}
+
+/* Player Buttons */
+.player-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.player-buttons button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.player-buttons button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Controle de Volume (Novo) --- */
+.volume-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+#mute-btn {
+    /* Estilo de botão limpo para o ícone de volume */
+    background-color: transparent !important; 
+    color: #333 !important;
+    border: none;
+    font-size: 1.2em;
+    padding: 5px 8px;
+    transition: color 0.3s;
+}
+
+#mute-btn:hover {
+    color: #007bff !important;
+    background-color: transparent !important;
+}
+
+#volume-slider {
+    width: 100px; /* Largura definida para o slider de volume */
+    height: 6px;
+    cursor: pointer;
+}
+/* -------------------------------- */
+
+/* --- Music List Section --- */
+.music-list-section h2 {
+    text-align: left;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+#music-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    border-top: 1px solid #ddd;
+}
+
+#music-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#music-list li:hover {
+    background-color: #e9ecef;
+}
+
+#music-list li.active {
+    background-color: #cfe2ff;
+    font-weight: bold;
+    color: #007bff;
+}
